@@ -154,6 +154,7 @@ val windowsRuntimeClasspath by configurations.creating {
 }
 
 dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs_nio:2.1.5")
     windowsRuntimeClasspath(compose.desktop.windows_x64)
 }
 
@@ -162,6 +163,11 @@ android {
     compileSdk {
         version = release(libs.versions.android.compileSdk.get().toInt()) { minorApiLevel = 0 }
     }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+        isCoreLibraryDesugaringEnabled = true
+    }
 
     defaultConfig {
         applicationId = "app.reseam.manager"
@@ -169,7 +175,7 @@ android {
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = managerVersionCode
         versionName = managerVersion
-    }
+    }    
     splits {
         abi {
             isEnable = true
