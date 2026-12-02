@@ -56,7 +56,9 @@ class ReseamApplication : Application() {
         )
         // Background work has no screen to set the language, and its notifications use it.
         applyLanguage(graph.settings.settings.value.language, resources.configuration)
+        if (android.os.Build.VERSION.SDK_INT >= 26) {
         createNotificationChannels(this)
+        }
         created.countDown()
     }
 }
