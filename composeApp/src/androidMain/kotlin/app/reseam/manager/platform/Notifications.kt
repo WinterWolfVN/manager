@@ -32,6 +32,9 @@ internal const val CrashNotificationId = 5
 
 /** Patching shows progress quietly; results of the user's own runs, updates found in the background and crashes of patched apps can each be muted. */
 fun createNotificationChannels(context: Context) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+        return
+    }
     // The app's language can differ from the device's, which is all the context's own resources know.
     val localized = context.createConfigurationContext(Configuration(context.resources.configuration).apply { setLocale(Locale.getDefault()) })
     checkNotNull(context.getSystemService<NotificationManager>()).createNotificationChannels(
